@@ -109,6 +109,7 @@ body{
 .bridge:before{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
 .bridge:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .bridge .ico{width:18px;height:18px;border-radius:50%;background:var(--blueSoft);color:var(--blue);display:grid;place-items:center;font-size:11px;flex:0 0 auto}
+.p-host{display:grid;gap:12px}
 .p-host .product{margin-top:0;box-shadow:0 4px 14px rgba(20,40,80,.05)}
 
 .filterbar{position:sticky;top:50px;z-index:20;display:flex;gap:8px;overflow:auto;padding:11px 16px;margin-top:6px;
@@ -216,13 +217,12 @@ body{
   <!-- 策略解读 + 对应产品(衔接) -->
   <div class="sec"><div class="sec-h"><span class="bar"></span><h2>核心策略解读 · 配置对应产品</h2><span class="more">看懂底层逻辑</span></div></div>
   <div class="stabs" id="stabs">
-    <button class="stab active" data-k="steady" onclick="pickTab(this)">全球稳健</button>
-    <button class="stab" data-k="balance" onclick="pickTab(this)">全球平衡</button>
-    <button class="stab" data-k="trust" onclick="pickTab(this)">信托多元平衡</button>
+    <button class="stab active" data-k="steady" onclick="pickTab(this)">稳健</button>
+    <button class="stab" data-k="balance" onclick="pickTab(this)">平衡</button>
   </div>
 
   <div class="intro active" data-k="steady">
-    <h3>全球稳健策略 · 固收打底 多元增厚</h3>
+    <h3>稳健型 · 固收打底 多元增厚</h3>
     <p class="idesc">以长期风险溢价资产为底仓，配合宏观风险配置模型，在<strong>保持较低波动</strong>的同时捕捉资产类别间风险溢价轮动。固收及类固收中枢约80%，权益与商品灵活增厚。</p>
     <div class="alloc"><i class="a1" style="width:80%">固收及类固收 70%-100%</i><i class="a2" style="width:12%">权益</i><i class="a3" style="width:8%">商品</i></div>
     <div class="alloc-leg"><span><i class="dotc" style="background:#1a4f9c"></i>固收/类固收</span><span><i class="dotc" style="background:#2e6fd4"></i>权益 0-30%</span><span><i class="dotc" style="background:#c79a4b"></i>大宗商品 0-30%</span></div>
@@ -237,8 +237,8 @@ body{
   </div>
 
   <div class="intro" data-k="balance">
-    <h3>全球平衡策略 · 弹性增强 收益来源多样</h3>
-    <p class="idesc">在承受一定波动的前提下，力求获取与所投资产类别匹配的风险溢价。非固收类资产中枢约40%，<strong>权益与商品弹性更高</strong>，组合收益来源多样化、不依赖单一资产。</p>
+    <h3>平衡型 · 弹性增强 收益来源多样</h3>
+    <p class="idesc">在承受一定波动的前提下，力求获取与所投资产类别匹配的风险溢价。非固收类资产中枢约40%，<strong>权益与商品弹性更高</strong>，收益来源多样化；涵盖<strong>平衡型 FOF 与一篮子基金信托(TOF)</strong>两类产品，可按门槛与偏好选择。</p>
     <div class="alloc"><i class="a1" style="width:60%">固收及类固收</i><i class="a2" style="width:25%">权益</i><i class="a3" style="width:15%">商品/黄金</i></div>
     <div class="alloc-leg"><span><i class="dotc" style="background:#1a4f9c"></i>固收/类固收</span><span><i class="dotc" style="background:#2e6fd4"></i>权益(A股/美股)</span><span><i class="dotc" style="background:#c79a4b"></i>商品/黄金</span></div>
     <svg class="curve" viewBox="0 0 320 74" preserveAspectRatio="none">
@@ -249,21 +249,6 @@ body{
     <div class="feat"><div><b>+9.54%</b><span>同策略年化*</span></div><div><b>-2.60%</b><span>最大回撤*</span></div><div><b>9.01%</b><span>2026年以来年化*</span></div></div>
     <div class="bridge"><span class="ico">↓</span>配置该策略的产品</div>
     <div class="p-host" data-host="balance"></div>
-  </div>
-
-  <div class="intro" data-k="trust">
-    <h3>信托多元平衡 · 一篮子基金 TOF</h3>
-    <p class="idesc">通过配置一篮子基金分散单一资产与策略的集中风险，利用子资产间低相关性平滑净值波动；<strong>由专业团队完成筛选、构建与动态调整</strong>，降低个人择基择时难度。</p>
-    <div class="alloc"><i class="a1" style="width:45%">私募资管/信托</i><i class="a2" style="width:35%">公募基金</i><i class="a3" style="width:20%">货币/现金类</i></div>
-    <div class="alloc-leg"><span><i class="dotc" style="background:#1a4f9c"></i>私募资管/信托</span><span><i class="dotc" style="background:#2e6fd4"></i>公募基金</span><span><i class="dotc" style="background:#c79a4b"></i>货币市场工具</span></div>
-    <svg class="curve" viewBox="0 0 320 74" preserveAspectRatio="none">
-      <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4f9c" stop-opacity=".2"/><stop offset="1" stop-color="#1a4f9c" stop-opacity="0"/></linearGradient></defs>
-      <path d="M0,58 C60,54 120,49 180,40 C240,32 290,28 320,22" fill="none" stroke="#1a4f9c" stroke-width="2.4"/>
-      <path d="M0,58 C60,54 120,49 180,40 C240,32 290,28 320,22 L320,74 L0,74 Z" fill="url(#g3)"/>
-    </svg>
-    <div class="feat"><div><b>R3</b><span>风险等级</span></div><div><b>每周三</b><span>申购开放</span></div><div><b>0.8</b><span>预警线</span></div></div>
-    <div class="bridge"><span class="ico">↓</span>配置该策略的产品</div>
-    <div class="p-host" data-host="trust"></div>
   </div>
 
   <div class="foot-note">
@@ -296,7 +281,7 @@ const PRODUCTS=[
     info:"同类策略 JDX1号自2025.1.15迭代 · 投资经理 黄学共/周骏灏"
   },
   {
-    k:"trust",
+    k:"balance",
     n:"云南信托-启盈多元平衡1期集合资金信托计划",
     short:"启盈多元平衡1期",org:"云南信托 · 混合类信托(TOF) · 代销 国金证券",
     cls:"信托 R3",badge:"一篮子配置",
